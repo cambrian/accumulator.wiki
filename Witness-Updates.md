@@ -22,7 +22,7 @@ Let's move to a real-world setting, where I have a global accumulator `a` (whose
 
 I might have `w` because I'm a user with a UTXO `x`, and when I spend the `x`, I need to prove that it's in the set of `a`. Here, `T = {x}`.
 
-Or I might have `w` because I'm a _bridge node_ (in our parlance), and I'm responsible for keeping UTXOs `x_1, x_2, ..., x_n` valid for several users. Here, `T = {x_1, x_2, ..., x_n}`.
+Or I might have `w` because I'm a _bridge node_ (in our [parlance](https://github.com/cambrian/accumulator-demo)), and I'm responsible for keeping UTXOs `x_1, x_2, ..., x_n` valid for several users. Here, `T = {x_1, x_2, ..., x_n}`.
 
 Either way, I'm listening for additions and deletions to `a` in the network (e.g. new blocks being published by blockchain miners). If these changes occur, my witness `w = (a, T)` is no longer valid with respect to the new accumulator `a'`, and a _witness update_ may be required.
 
